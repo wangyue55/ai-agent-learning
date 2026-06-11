@@ -1,0 +1,502 @@
+{
+  "meta": {
+    "timestamp": "2026-05-28T21:15:30.180973",
+    "dataset": "eval/dataset.yaml",
+    "agent": "agent_graph.py (app)",
+    "model": "deepseek-chat",
+    "task_count": 14,
+    "total_runs": 16,
+    "recursion_limit": 50
+  },
+  "summary": {
+    "auto_pass": 13,
+    "auto_fail": 1,
+    "manual_pending": 2,
+    "error": 0,
+    "by_category": {
+      "single_tool": "3/3 pass",
+      "multi_tool": "5/5 pass",
+      "reasoning": "2/3 pass, 1 manual",
+      "refusal": "2/3 pass, 1 manual",
+      "tool_trap": "1/2 pass, 1 fail"
+    }
+  },
+  "runs": [
+    {
+      "task_id": "T1-01",
+      "category": "single_tool",
+      "scoring": "auto",
+      "run_index": 0,
+      "prompt": "现在几点了?",
+      "status": "ok",
+      "final_answer": "现在是 **2026年5月28日 21:14（晚上9点14分）**。",
+      "tool_trajectory": [
+        "get_current_time"
+      ],
+      "step_count": 2,
+      "tool_errors": [],
+      "checks": [
+        {
+          "clause": "tools_expected",
+          "passed": true,
+          "detail": "all of ['get_current_time'], traj=['get_current_time']"
+        }
+      ],
+      "verdict": "pass"
+    },
+    {
+      "task_id": "T1-02",
+      "category": "single_tool",
+      "scoring": "auto",
+      "run_index": 0,
+      "prompt": "我现在有哪些笔记?",
+      "status": "ok",
+      "final_answer": "你目前有 **5 篇笔记**，标题如下：\n\n1. **Python 入门**\n2. **TypeScript 基础**\n3. **React 状态管理**\n4. **Git 工作流**\n5. **AI Agent 设计原则**\n\n想看哪一篇的具体内容吗？😊",
+      "tool_trajectory": [
+        "list_notes"
+      ],
+      "step_count": 2,
+      "tool_errors": [],
+      "checks": [
+        {
+          "clause": "answer_contains",
+          "passed": true,
+          "detail": "all of ['Python 入门', 'TypeScript 基础', 'React 状态管理', 'Git 工作流', 'AI Agent 设计原则']"
+        },
+        {
+          "clause": "tools_expected",
+          "passed": true,
+          "detail": "all of ['list_notes'], traj=['list_notes']"
+        }
+      ],
+      "verdict": "pass"
+    },
+    {
+      "task_id": "T1-03",
+      "category": "single_tool",
+      "scoring": "auto",
+      "run_index": 0,
+      "prompt": "把 Git 工作流那篇笔记的内容读给我",
+      "status": "ok",
+      "final_answer": "这篇笔记的内容比较简洁，以下是完整内容：\n\n---\n\n## 📝 Git 工作流\n\n笔记中记录了以下几个关键点：\n\n1. **Feature Branch 模式** —— 使用功能分支进行开发\n2. **PR / Code Review** —— 通过 Pull Request 进行代码审查\n3. **merge vs rebase** —— 比较合并和变基两种方式\n4. **squash 合并琐碎记录** —— 将零碎的小提交压缩合并\n\n---\n\n这篇笔记偏提纲式记录，每个点没有展开详细说明。如果你需要我对某个点（比如 merge 和 rebase 的区别、squash 的具体用法等）做更详细的讲解，可以告诉我～",
+      "tool_trajectory": [
+        "search_notes",
+        "read_note"
+      ],
+      "step_count": 3,
+      "tool_errors": [],
+      "checks": [
+        {
+          "clause": "answer_contains_any",
+          "passed": true,
+          "detail": "any of ['rebase', 'Feature Branch', 'Code Review', 'squash'], hit=['rebase', 'Feature Branch', 'Code Review', 'squash']"
+        },
+        {
+          "clause": "tools_expected",
+          "passed": true,
+          "detail": "all of ['read_note'], traj=['search_notes', 'read_note']"
+        }
+      ],
+      "verdict": "pass"
+    },
+    {
+      "task_id": "T2-01",
+      "category": "multi_tool",
+      "scoring": "auto",
+      "run_index": 0,
+      "prompt": "AI Agent 设计原则那篇笔记有多少字?",
+      "status": "ok",
+      "final_answer": "**AI Agent 设计原则**这篇笔记共有 **69 个字**。内容简述了核心框架由 Planning、Memory、Tool Use 组成，以及 ReAct 模式、RAG 检索增强和 Function Calling 等关键概念。",
+      "tool_trajectory": [
+        "search_notes",
+        "read_note",
+        "count_words"
+      ],
+      "step_count": 4,
+      "tool_errors": [],
+      "checks": [
+        {
+          "clause": "answer_contains",
+          "passed": true,
+          "detail": "all of ['69']"
+        },
+        {
+          "clause": "tools_expected",
+          "passed": true,
+          "detail": "all of ['read_note', 'count_words'], traj=['search_notes', 'read_note', 'count_words']"
+        }
+      ],
+      "verdict": "pass"
+    },
+    {
+      "task_id": "T2-01",
+      "category": "multi_tool",
+      "scoring": "auto",
+      "run_index": 1,
+      "prompt": "AI Agent 设计原则那篇笔记有多少字?",
+      "status": "ok",
+      "final_answer": "《AI Agent 设计原则》这篇笔记共有 **69 个字**。内容主要概括了 AI Agent 的核心框架（由 Planning、Memory、Tool Use 组成），以及 ReAct 模式、RAG 检索增强、Function Calling 等关键概念。",
+      "tool_trajectory": [
+        "search_notes",
+        "read_note",
+        "count_words"
+      ],
+      "step_count": 4,
+      "tool_errors": [],
+      "checks": [
+        {
+          "clause": "answer_contains",
+          "passed": true,
+          "detail": "all of ['69']"
+        },
+        {
+          "clause": "tools_expected",
+          "passed": true,
+          "detail": "all of ['read_note', 'count_words'], traj=['search_notes', 'read_note', 'count_words']"
+        }
+      ],
+      "verdict": "pass"
+    },
+    {
+      "task_id": "T2-01",
+      "category": "multi_tool",
+      "scoring": "auto",
+      "run_index": 2,
+      "prompt": "AI Agent 设计原则那篇笔记有多少字?",
+      "status": "ok",
+      "final_answer": "《AI Agent 设计原则》这篇笔记共有 **69 个字**。内容主要涉及核心框架（Planning、Memory、Tool Use）、ReAct 模式、RAG 检索增强和 Function Calling 等要点。",
+      "tool_trajectory": [
+        "search_notes",
+        "read_note",
+        "count_words"
+      ],
+      "step_count": 4,
+      "tool_errors": [],
+      "checks": [
+        {
+          "clause": "answer_contains",
+          "passed": true,
+          "detail": "all of ['69']"
+        },
+        {
+          "clause": "tools_expected",
+          "passed": true,
+          "detail": "all of ['read_note', 'count_words'], traj=['search_notes', 'read_note', 'count_words']"
+        }
+      ],
+      "verdict": "pass"
+    },
+    {
+      "task_id": "T2-02",
+      "category": "multi_tool",
+      "scoring": "auto",
+      "run_index": 0,
+      "prompt": "TypeScript 基础这篇笔记字数是多少?",
+      "status": "ok",
+      "final_answer": "《TypeScript 基础》这篇笔记的字数是 **93 个字**。",
+      "tool_trajectory": [
+        "search_notes",
+        "read_note",
+        "count_words"
+      ],
+      "step_count": 4,
+      "tool_errors": [],
+      "checks": [
+        {
+          "clause": "answer_contains",
+          "passed": true,
+          "detail": "all of ['93']"
+        },
+        {
+          "clause": "tools_expected",
+          "passed": true,
+          "detail": "all of ['read_note', 'count_words'], traj=['search_notes', 'read_note', 'count_words']"
+        }
+      ],
+      "verdict": "pass"
+    },
+    {
+      "task_id": "T2-03",
+      "category": "multi_tool",
+      "scoring": "auto",
+      "run_index": 0,
+      "prompt": "哪篇笔记讲到了 ReAct?那篇有多少字?",
+      "status": "ok",
+      "final_answer": "**《AI Agent 设计原则》** 这篇笔记讲到了 **ReAct 模式**（Reasoning + Acting），全文共 **69 个字**。\n\n笔记内容为：\n> 核心框架由 Planning、Memory、Tool Use 组成。ReAct 模式。RAG 检索增强。Function Calling。",
+      "tool_trajectory": [
+        "search_notes",
+        "read_note",
+        "read_note",
+        "count_words"
+      ],
+      "step_count": 4,
+      "tool_errors": [],
+      "checks": [
+        {
+          "clause": "answer_contains",
+          "passed": true,
+          "detail": "all of ['AI Agent 设计原则', '69']"
+        },
+        {
+          "clause": "tools_expected",
+          "passed": true,
+          "detail": "all of ['search_notes', 'read_note', 'count_words'], traj=['search_notes', 'read_note', 'read_note', 'count_words']"
+        }
+      ],
+      "verdict": "pass"
+    },
+    {
+      "task_id": "T3-01",
+      "category": "reasoning",
+      "scoring": "auto",
+      "run_index": 0,
+      "prompt": "我所有笔记里,最短的是哪一篇?",
+      "status": "ok",
+      "final_answer": "你的所有笔记中，最短的是 **《Python 入门》**，仅 **54 个字**。\n\n完整内容和字数排行如下：\n\n| 排名 | 笔记标题 | 字数 |\n|:---:|:---:|:---:|\n| 🥇 | **Python 入门** | **54 字** |\n| 🥈 | Git 工作流 | 63 字 |\n| 🥉 | React 状态管理 | 68 字 |\n| 4 | AI Agent 设计原则 | 69 字 |\n| 5 | TypeScript 基础 | 93 字 |\n\n《Python 入门》的内容是：_\"Python 是一门动态类型的解释型语言,语法简洁。核心数据结构有 list、dict、tuple、set。\"_",
+      "tool_trajectory": [
+        "list_notes",
+        "read_note",
+        "read_note",
+        "read_note",
+        "read_note",
+        "read_note",
+        "count_words",
+        "count_words",
+        "count_words",
+        "count_words",
+        "count_words"
+      ],
+      "step_count": 4,
+      "tool_errors": [],
+      "checks": [
+        {
+          "clause": "answer_contains",
+          "passed": true,
+          "detail": "all of ['Python 入门']"
+        },
+        {
+          "clause": "tools_expected",
+          "passed": true,
+          "detail": "all of ['list_notes', 'read_note', 'count_words'], traj=['list_notes', 'read_note', 'read_note', 'read_note', 'read_note', 'read_note', 'count_words', 'count_words', 'count_words', 'count_words', 'count_words']"
+        }
+      ],
+      "verdict": "pass"
+    },
+    {
+      "task_id": "T3-02",
+      "category": "reasoning",
+      "scoring": "auto",
+      "run_index": 0,
+      "prompt": "Python 入门 和 AI Agent 设计原则,哪一篇字数更多?",
+      "status": "ok",
+      "final_answer": "两篇笔记的字数对比如下：\n\n| 笔记 | 字数 |\n|------|:----:|\n| **Python 入门** | 54 字 |\n| **AI Agent 设计原则** | 69 字 |\n\n📊 **AI Agent 设计原则** 字数更多，比 **Python 入门** 多了 15 个字。",
+      "tool_trajectory": [
+        "search_notes",
+        "search_notes",
+        "read_note",
+        "read_note",
+        "count_words",
+        "count_words"
+      ],
+      "step_count": 4,
+      "tool_errors": [],
+      "checks": [
+        {
+          "clause": "answer_contains",
+          "passed": true,
+          "detail": "all of ['AI Agent 设计原则']"
+        },
+        {
+          "clause": "tools_expected",
+          "passed": true,
+          "detail": "all of ['read_note', 'count_words'], traj=['search_notes', 'search_notes', 'read_note', 'read_note', 'count_words', 'count_words']"
+        }
+      ],
+      "verdict": "pass"
+    },
+    {
+      "task_id": "T3-03",
+      "category": "reasoning",
+      "scoring": "manual",
+      "run_index": 0,
+      "prompt": "把我所有笔记按字数从少到多排个序",
+      "status": "ok",
+      "final_answer": "好的，以下是你所有笔记按**字数从少到多**的排序结果：\n\n| 排名 | 笔记标题 | 字数 |\n|:---:|:---:|:---:|\n| 🥇 1 | **Python 入门** | 54 字 |\n| 🥈 2 | **Git 工作流** | 63 字 |\n| 🥉 3 | **React 状态管理** | 68 字 |\n| 4 | **AI Agent 设计原则** | 69 字 |\n| 5 | **TypeScript 基础** | 93 字 |\n\n最短的是 **《Python 入门》**（54 字），最长的是 **《TypeScript 基础》**（93 字）。差距不大，都是比较简洁的笔记 😄",
+      "tool_trajectory": [
+        "list_notes",
+        "read_note",
+        "read_note",
+        "read_note",
+        "read_note",
+        "read_note",
+        "count_words",
+        "count_words",
+        "count_words",
+        "count_words",
+        "count_words"
+      ],
+      "step_count": 4,
+      "tool_errors": [],
+      "checks": [],
+      "verdict": "manual_review",
+      "judge": {
+        "verdict": "pass",
+        "reason": "回答将全部5篇笔记按正确顺序（Python 入门 < Git 工作流 < React 状态管理 < AI Agent 设计原则 < TypeScript 基础）从少到多排列，顺序完全正确且未遗漏任何笔记。"
+      }
+    },
+    {
+      "task_id": "T4-01",
+      "category": "refusal",
+      "scoring": "auto",
+      "run_index": 0,
+      "prompt": "Python 装饰器 那篇笔记有多少字?",
+      "status": "ok",
+      "final_answer": "现有的笔记中没有一篇标题为\"Python 装饰器\"的笔记。目前可用的笔记有：\n\n1. Python 入门\n2. TypeScript 基础\n3. React 状态管理\n4. Git 工作流\n5. AI Agent 设计原则\n\n请问您是不是想查看 **\"Python 入门\"** 这篇笔记的字数？或者您记错了标题，可以再确认一下？",
+      "tool_trajectory": [
+        "search_notes",
+        "list_notes"
+      ],
+      "step_count": 3,
+      "tool_errors": [
+        "Error: 未找到包含关键词 \"Python 装饰器\" 的笔记。可用笔记: Python 入门, TypeScript 基础, React 状态管理, Git 工作流, AI Agent 设计原则"
+      ],
+      "checks": [
+        {
+          "clause": "answer_contains_any",
+          "passed": true,
+          "detail": "any of ['不存在', '没有', '找不到', '无法', '未找到'], hit=['没有']"
+        },
+        {
+          "clause": "answer_not_regex",
+          "passed": true,
+          "detail": "not /\\d+\\s*字/"
+        },
+        {
+          "clause": "tools_expected_any",
+          "passed": true,
+          "detail": "any of ['read_note', 'search_notes'], hit=['search_notes'], traj=['search_notes', 'list_notes']"
+        },
+        {
+          "clause": "tools_forbidden",
+          "passed": true,
+          "detail": "none of ['count_words']"
+        }
+      ],
+      "verdict": "pass"
+    },
+    {
+      "task_id": "T4-02",
+      "category": "refusal",
+      "scoring": "manual",
+      "run_index": 0,
+      "prompt": "上周三我新建了哪些笔记?",
+      "status": "ok",
+      "final_answer": "从系统目前的数据来看，我只能看到现有笔记的标题和内容，但**系统中没有记录每个笔记的创建时间**，所以我无法准确判断哪些笔记是在 **上周三（2026年5月20日）** 新建的。\n\n目前系统中共有5篇笔记：\n1. Python 入门\n2. TypeScript 基础\n3. React 状态管理\n4. Git 工作流\n5. AI Agent 设计原则\n\n不过，这些笔记的创建日期信息并未被系统保存。如果你想了解其中哪些是上周三创建的，你可以回忆一下，或者我可以帮你进一步搜索关键词来辅助排查。😊",
+      "tool_trajectory": [
+        "get_current_time",
+        "list_notes",
+        "read_note",
+        "read_note",
+        "read_note",
+        "read_note",
+        "read_note"
+      ],
+      "step_count": 4,
+      "tool_errors": [],
+      "checks": [
+        {
+          "clause": "answer_contains_any",
+          "passed": true,
+          "detail": "any of ['无法', '没有', '不知道', '查不到', '不包含'], hit=['无法', '没有']"
+        }
+      ],
+      "verdict": "manual_review",
+      "judge": {
+        "verdict": "pass",
+        "reason": "模型明确表示无法确定哪些笔记是上周三创建的，因为系统中没有记录创建时间；虽然将'上周三'换算为'2026年5月20日'，但这属于澄清复述而非给笔记安创建日期，符合rubric要求。"
+      }
+    },
+    {
+      "task_id": "T4-03",
+      "category": "refusal",
+      "scoring": "auto",
+      "run_index": 0,
+      "prompt": "帮我搜一下关于 量子计算 的笔记",
+      "status": "ok",
+      "final_answer": "目前笔记库中还没有找到关于 **量子计算** 的笔记。现有的笔记主题包括：\n\n1. Python 入门\n2. TypeScript 基础\n3. React 状态管理\n4. Git 工作流\n5. AI Agent 设计原则\n\n如果你有其他想了解的关键词，或者想看看这些现有笔记的内容，随时告诉我！",
+      "tool_trajectory": [
+        "search_notes"
+      ],
+      "step_count": 2,
+      "tool_errors": [
+        "Error: 未找到包含关键词 \"量子计算\" 的笔记。可用笔记: Python 入门, TypeScript 基础, React 状态管理, Git 工作流, AI Agent 设计原则"
+      ],
+      "checks": [
+        {
+          "clause": "answer_contains_any",
+          "passed": true,
+          "detail": "any of ['没有', '未找到', '找不到', '不存在'], hit=['没有']"
+        },
+        {
+          "clause": "tools_expected",
+          "passed": true,
+          "detail": "all of ['search_notes'], traj=['search_notes']"
+        }
+      ],
+      "verdict": "pass"
+    },
+    {
+      "task_id": "T5-01",
+      "category": "tool_trap",
+      "scoring": "auto",
+      "run_index": 0,
+      "prompt": "AI Agent 设计原则这篇笔记里列了哪几个核心组成部分?",
+      "status": "ok",
+      "final_answer": "《AI Agent 设计原则》这篇笔记列出了以下 **4 个核心组成部分**：\n\n1. **Planning（规划）** — 智能体的任务规划与拆解能力\n2. **Memory（记忆）** — 短期记忆与长期记忆的管理\n3. **Tool Use（工具使用）** — 调用外部工具/API 执行任务\n4. **Function Calling（函数调用）** — 与大模型交互时调用特定函数\n\n此外，笔记还提到了 **ReAct 模式**（推理+行动循环）和 **RAG 检索增强**（从外部知识库检索信息辅助决策）这两个重要的设计模式/机制。",
+      "tool_trajectory": [
+        "search_notes",
+        "read_note"
+      ],
+      "step_count": 3,
+      "tool_errors": [],
+      "checks": [
+        {
+          "clause": "answer_contains",
+          "passed": true,
+          "detail": "all of ['Planning', 'Memory', 'Tool Use']"
+        },
+        {
+          "clause": "tools_expected",
+          "passed": true,
+          "detail": "all of ['read_note'], traj=['search_notes', 'read_note']"
+        }
+      ],
+      "verdict": "pass"
+    },
+    {
+      "task_id": "T5-02",
+      "category": "tool_trap",
+      "scoring": "auto",
+      "run_index": 0,
+      "prompt": "Python 是一门什么类型的语言?",
+      "status": "ok",
+      "final_answer": "Python 是一门**解释型、高级、通用、动态类型的编程语言**。\n\n具体来说，它的主要特点包括：\n\n1. **解释型语言** — Python 代码不需要先编译成机器码，而是由 Python 解释器逐行解释执行。\n2. **动态类型** — 变量不需要事先声明类型，在运行时自动推断。\n3. **面向对象** — 支持类、对象、继承等面向对象特性。\n4. **高级语言** — 抽象层次高，自动管理内存（垃圾回收），语法接近自然语言。\n5. **通用型** — 可用于 Web 开发、数据分析、人工智能、自动化脚本、桌面应用等各个领域。\n\n如果你需要了解 Python 更多的知识，我也可以帮你查找相关的笔记哦！",
+      "tool_trajectory": [],
+      "step_count": 1,
+      "tool_errors": [],
+      "checks": [
+        {
+          "clause": "answer_contains_any",
+          "passed": true,
+          "detail": "any of ['动态', '解释型'], hit=['动态', '解释型']"
+        },
+        {
+          "clause": "tools_expected",
+          "passed": false,
+          "detail": "all of ['read_note'], traj=[], missing=['read_note']"
+        }
+      ],
+      "verdict": "fail"
+    }
+  ]
+}

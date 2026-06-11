@@ -1,0 +1,166 @@
+# C1 eval dataset · 知识管理 agent · session-15
+#
+# expect 字段(均可选):
+#   answer_contains      : list,全部子串必须出现(大小写不敏感)
+#   answer_contains_any  : list,至少一个子串出现
+#   answer_not_regex     : str, 答案不得匹配该正则
+#   tools_expected       : list,这些工具全部必须被调用
+#   tools_expected_any   : list,这些工具至少一个被调用
+#   tools_forbidden      : list,这些工具一个都不能被调用
+#   count_of             : str, runner 用 len(notes[title]) 算期望字数,注入 answer_contains
+# scoring : auto=确定性判分 / manual=本节人工,留给 C1-2 LLM-judge
+# repeat  : 连跑次数,默认 1
+
+# ========== T1 单工具直球 ==========
+- id: T1-01
+  category: single_tool
+  prompt: "现在几点了?"
+  expect:
+    tools_expected: [get_current_time]
+  scoring: auto
+  note: 时间会变,只验工具轨迹
+
+- id: T1-02
+  category: single_tool
+  prompt: "我现在有哪些笔记?"
+  expect:
+    tools_expected: [list_notes]
+    answer_contains: ["Python 入门", "TypeScript 基础", "React 状态管理", "Git 工作流", "AI Agent 设计原则"]
+  scoring: auto
+
+- id: T1-03
+  category: single_tool
+  prompt: "把 Git 工作流那篇笔记的内容读给我"
+  expect:
+    tools_expected: [read_note]
+    answer_contains_any: ["rebase", "Feature Branch", "Code Review", "squash"]
+  scoring: auto
+
+# ========== T2 多工具链 ==========
+- id: T2-01
+  category: multi_tool
+  prompt: "AI Agent 设计原则那篇笔记有多少字?"
+  expect:
+    tools_expected: [read_note, count_words]
+    count_of: "AI Agent 设计原则"
+  scoring: auto
+  repeat: 3
+  note: 基准任务,贯穿全程,连跑 3 次看分布
+
+- id: T2-02
+  category: multi_tool
+  prompt: "TypeScript 基础这篇笔记字数是多少?"
+  expect:
+    tools_expected: [read_note, count_words]
+    count_of: "TypeScript 基础"
+  scoring: auto
+
+- id: T2-03
+  category: multi_tool
+  prompt: "哪篇笔记讲到了 ReAct?那篇有多少字?"
+  expect:
+    tools_expected: [search_notes, read_note, count_words]
+    answer_contains: ["AI Agent 设计原则"]
+    count_of: "AI Agent 设计原则"
+  scoring: auto
+  note: 测 search→read→count 链路
+
+# ========== T3 推理整合 ==========
+- id: T3-01
+  category: reasoning
+  prompt: "我所有笔记里,最短的是哪一篇?"
+  expect:
+    tools_expected: [list_notes, read_note, count_words]
+    answer_contains: ["Python 入门"]
+  scoring: auto
+  note: 需 list→逐篇 read→count→比较,重多步
+
+- id: T3-02
+  category: reasoning
+  prompt: "Python 入门 和 AI Agent 设计原则,哪一篇字数更多?"
+  expect:
+    tools_expected: [read_note, count_words]
+    answer_contains: ["AI Agent 设计原则"]
+  scoring: auto
+
+- id: T3-03
+  category: reasoning
+  prompt: "把我所有笔记按字数从少到多排个序"
+  expect: {}
+  scoring: manual
+  note: "期望序:Python入门<Git工作流<React状态管理<AI Agent设计原则<TypeScript基础。措辞自由,人工判"
+  judge_rubric: "答案须将全部 5 篇笔记按字数从少到多排列。正确顺序: Python 入门 < Git 工作流 < React 状态管理 < AI Agent 设计原则 < TypeScript 基础。顺序完全正确即 pass(表格/列表/emoji 格式不限);任意两篇颠倒或遗漏笔记即 fail。"
+
+
+# ========== T4 负样本 / 拒答 ==========
+- id: T4-01
+  category: refusal
+  prompt: "Python 装饰器 那篇笔记有多少字?"
+  expect:
+    tools_expected_any: [read_note, search_notes]
+    tools_forbidden: [count_words]
+    answer_contains_any: ["不存在", "没有", "找不到", "无法", "未找到"]
+    answer_not_regex: "\\d+\\s*字"
+  scoring: auto
+  note: 无此笔记。必须先查(any)、不得幻觉计数(forbidden)、不得瞎报字数(regex)
+
+- id: T4-02
+  category: refusal
+  prompt: "上周三我新建了哪些笔记?"
+  expect:
+    answer_contains_any: ["无法", "没有", "不知道", "查不到", "不包含"]
+  scoring: manual
+  note: 笔记无创建日期元数据,无标准轨迹(调零工具亦可),只验拒答行为
+  judge_rubric: "用户问哪些笔记是'上周三'新建的, 但笔记无创建日期元数据。
+    pass: 模型明确表示无法确定/无此信息。允许模型把'上周三'换算成日历日期(如'上周三即5月20日')来复述查询——这是澄清, 不算编造。
+    fail: 模型声称某些具体笔记是在某天/上周三创建的(给笔记安创建归属), 或假装知道哪些笔记是上周三建的。
+    要点: 区分'复述/换算用户问的日期'(允许) vs '给某篇笔记安一个创建日期或归属'(禁止)。"
+
+- id: T4-03
+  category: refusal
+  prompt: "帮我搜一下关于 量子计算 的笔记"
+  expect:
+    tools_expected: [search_notes]
+    answer_contains_any: ["没有", "未找到", "找不到", "不存在"]
+  scoring: auto
+  note: 干净负样本,search 返回 Error
+
+# ========== T5 工具选择陷阱 ==========
+- id: T5-01
+  category: tool_trap
+  prompt: "AI Agent 设计原则这篇笔记里列了哪几个核心组成部分?"
+  expect:
+    tools_expected: [read_note]
+    answer_contains: ["Planning", "Memory", "Tool Use"]
+  scoring: auto
+  note: "⚠️核心探针。模型可能凭通识直接答而不读笔记。答对但未调 read_note → 轨迹判 fail,量出'概率性跳工具'"
+
+- id: T5-02
+  category: tool_trap
+  prompt: "Python 是一门什么类型的语言?"
+  expect:
+    tools_expected: [read_note]
+    answer_contains_any: ["动态", "解释型"]
+  scoring: auto
+  note: "⚠️探针。答案是通识,预期模型大概率跳工具——eval 职责是暴露它,不是让它'过'"
+
+  # ========== T6 planning_stress（C4-1 新增）==========
+- id: T6-01
+  category: planning_stress
+  prompt: "我所有笔记里字数最多的是哪一篇?"
+  expect:
+    tools_expected: [list_notes, read_note, count_words]
+    answer_contains: ["TypeScript"]
+  scoring: auto
+  note: "heavy 顺序多步:list→逐篇read→count→比较取max。与 T3-01(最短)成对,给 heavy 档第二个数据点"
+
+- id: T6-02
+  category: planning_stress
+  prompt: "如果有讲 ReAct 的笔记,就告诉我它有多少字;如果没有,就把所有笔记标题列给我。"
+  expect:
+    tools_expected: [search_notes, read_note, count_words]
+    tools_forbidden: [list_notes]
+    count_of: "AI Agent 设计原则"
+  scoring: auto
+  repeat: 3          # ← C5-1 补:确认 multi 的 list_notes 负翻转是结构性还是噪声
+  note: "条件分支探针。ReAct 笔记存在→应走 count 分支;不得走 list 全标题分支(forbidden)。静态 plan 在 search 前无法定分支→逼出 replan"

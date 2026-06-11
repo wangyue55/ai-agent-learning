@@ -1,0 +1,24 @@
+[project]
+name = "langgraph-poc"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.136.1",
+    "langchain>=0.3.30",
+    "langchain-deepseek>=0.1.4",
+    "langchain-mcp-adapters>=0.2.2",
+    "langchain-moonshot>=0.1.0",
+    "langchain-openai>=0.3.35",
+    "langfuse>=4.6.1",
+    "langgraph>=0.6.11",
+    "langgraph-checkpoint-postgres>=3.1.0",
+    "langgraph-checkpoint-sqlite>=2.0.11",
+    "mcp[cli]>=1.27.1",
+    "psycopg-pool>=3.3.1",
+    "psycopg[binary]>=3.3.4",
+    "python-dotenv>=1.2.1",
+    "pyyaml>=6.0.3",
+    "uvicorn>=0.47.0",
+]
